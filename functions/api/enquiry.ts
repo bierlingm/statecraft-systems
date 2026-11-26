@@ -4,6 +4,7 @@
  *   POST /api/enquiry  (a plain form post: now, want, who, reply)
  *     -> 303 /contact/sent/      when the mail was accepted
  *     -> 303 /contact/not-sent/  when something was missing or the send failed
+ *        (?r=config: the mail variables are not set; ?r=send<status>: the mail API refused it)
  *
  * Sends one email to Moritz over the Cloudflare Email Sending REST API, with the same
  * token the project rooms use (see lib/room.ts). Nothing is stored. A filled honeypot
@@ -37,7 +38,7 @@ export const onRequestPost: PagesFunction<EnquiryEnv> = async ({ request, env })
 
   if (!env.CF_EMAIL_TOKEN || !env.CF_ACCOUNT_ID) {
     console.error('[enquiry] mail is not configured');
-    return go(request, '/contact/not-sent/');
+    return go(request, '/contact/not-sent/?r=config');
   }
 
   const parts: [string, string][] = [
@@ -62,11 +63,11 @@ export const onRequestPost: PagesFunction<EnquiryEnv> = async ({ request, env })
     });
     if (!r.ok) {
       console.error('[enquiry] send failed', r.status, (await r.text()).slice(0, 300));
-      return go(request, '/contact/not-sent/');
+      return go(request, `/contact/not-sent/?r=send${r.status}`);
     }
   } catch (e) {
     console.error('[enquiry] send threw', e);
-    return go(request, '/contact/not-sent/');
+    return go(request, '/contact/not-sent/?r=net');
   }
   return go(request, '/contact/sent/');
 };
