@@ -17,6 +17,7 @@ Disallow: /runcible
 Disallow: /prosser
 Disallow: /prosserhorsehotel
 Disallow: /skyaccess
+Disallow: /cake-baking-online
 Disallow: /api/
 
 User-agent: GPTBot
@@ -41,6 +42,7 @@ Disallow: /pnw
 Disallow: /runcible
 Disallow: /prosser
 Disallow: /prosserhorsehotel
+Disallow: /cake-baking-online
 Disallow: /api/
 
 User-agent: *
@@ -50,6 +52,7 @@ Disallow: /runcible
 Disallow: /prosser
 Disallow: /prosserhorsehotel
 Disallow: /skyaccess
+Disallow: /cake-baking-online
 Disallow: /api/
 
 Sitemap: https://statecraft.systems/sitemap.xml
