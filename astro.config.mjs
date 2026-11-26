@@ -8,5 +8,7 @@ export default defineConfig({
   redirects: {
     '/thesis/full': '/thesis',
     '/instruments': '/',
+    '/practice': '/thesis',
+    '/operating-records': '/',
   },
 });

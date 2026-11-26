@@ -1,15 +1,18 @@
 ---
-// The closing field. Sits directly above the footer.
+// The closing field. Sits directly above the footer on every page except the two that carry the form.
 interface Props {
   email?: string;
 }
 const { email = 'm@statecraft.systems' } = Astro.props;
 ---
 
-<section class="closing field" aria-label="Write to us">
+<section class="closing field" aria-label="Work with us">
   <div class="wrap">
-    <p class="big" aria-label="Write to us."><span aria-hidden="true">Write to us<span class="stop">.</span></span></p>
-    <p class="sub">Tell us what happens now, what should happen instead, and who does the work today. A few sentences will do. Moritz Bierling replies.</p>
-    <a class="mail" href={`mailto:${email}`}>{email}</a>
+    <p class="big" aria-label="Work with us."><span aria-hidden="true">Work with us<span class="stop">.</span></span></p>
+    <p class="sub">Describe the place and what it depends on today. Moritz Bierling reads every description and replies with what we see, and whether we are the right people for it.</p>
+    <div class="closing-actions">
+      <a class="btn" href="/contact">Describe your place</a>
+      <a class="mail-s" href={`mailto:${email}`}>{email}</a>
+    </div>
   </div>
 </section>

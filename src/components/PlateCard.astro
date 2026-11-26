@@ -8,18 +8,18 @@ interface Props {
 const { plate } = Astro.props;
 ---
 
-<article class="plate reveal">
+<article class="plate place reveal">
   <a href={`/work/${plate.slug}`}>
     <div class="plate-ground">
       <Drawing kind={plate.slug as any} label={plate.figure} />
     </div>
     <div class="caption">
       <div class="top">
-        <h2>{plate.title}</h2>
-        <span class="status">{plate.status}</span>
+        <h2>{plate.place}</h2>
       </div>
-      <p class="sum">{plate.summary}</p>
-      <span class="more">See the build</span>
+      <p class="sum">{plate.holds}</p>
+      <span class="bears">{plate.since} · Proposition {plate.bears}</span>
+      <span class="more">Read the account</span>
     </div>
   </a>
 </article>

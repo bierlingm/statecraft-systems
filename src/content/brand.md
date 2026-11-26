@@ -2,17 +2,21 @@
 
 How the site speaks and looks. Not published. If the site and this file disagree, fix one of them the same day.
 
-## Two kinds of page
+## One frame
 
-The site keeps what is sold apart from what is believed.
+The site says three things, in this order: what we hold, where it can be seen in practice, and how to work with us.
 
-A visitor arrives with one of two questions: "what can you do for me?" or "who are you, and why does this exist?". Each is answered in its own place, and the first never depends on the second.
+**Thesis.** Thesis and Disciplines. Ten propositions on good rule, what the name means, and the four bodies of work the reasoning comes from.
 
-**The offering.** Home, Work, each build, Method, Contact, Operating records, Support, Terms, Privacy. These say what can be asked for, in plain nouns (a build, care, working sessions, a records review), with recent work and how a build runs. A reader should know within one screen whether to write. No philosophy is needed to follow them. The home headline is "The working parts."
+**In practice.** The Work page and a page for each place. Each entry is named by the place and what it now does for itself, never by the thing delivered, and points at the proposition of the thesis it bears on. The thesis points back. This link is what joins the large claim to the small places. The page says nothing about what was paid.
 
-**The practice.** Practice, Thesis, Disciplines. These are the company: what the name means, why it exists, the three scales it works at (person, institution, network), where its reasoning comes from, and who does the work. They sell nothing. "The craft of good rule" is the headline of the Practice page and appears nowhere on the offering pages.
+**Work with us.** One door: a form asking what happens now, what should happen instead and who carries it today. It is the first step of the method, so it is called a description and never an application.
 
-The rule: a page belongs to one kind. The navigation shows the two halves with a rule between them. The home page carries one doorway to the practice. The Practice page carries one doorway back to the offering. Every page ends on the same invitation.
+The home page runs through all three under the headline "The craft of good rule." A plain sentence saying what we build sits under it on the same screen.
+
+Services, prices, durations and the care plan are not on the public pages. Method, Support, Terms and Privacy are for people already working with us and are reached from the footer and the contact page.
+
+We do not call the places a network. They become one when two of them have done something together.
 
 ## Voice
 
@@ -37,7 +41,7 @@ The rule: a page belongs to one kind. The navigation shows the two halves with a
 - A short punchy line at the end of a paragraph that restates it.
 - A colon that sets up a reveal.
 - The same favourite phrase on every page. Say a thing once, where it belongs.
-- Headings that tease. A heading names what is under it ("Recent work.", "How we are paid.").
+- Headings that tease. A heading names what is under it ("In practice.", "How we are paid.").
 
 **Honesty standard.** Every claim must be something Moritz can defend in a direct conversation. Nothing that inflates scope or implies capability not yet shown. If something is early, say so. Clients are described, not named. No invented clients, numbers, logos, testimonials, awards or team.
 
@@ -47,7 +51,7 @@ Projects, programmes and tools come and go. The site names none of them: no prog
 
 ## Naming
 
-**Builds** have plain names (Direct booking, Clinical intake) and one line saying what each demonstrates.
+**Places** are named by description (A family-owned vacation rental). The name of what was built (Direct booking) stays in the address and the facts.
 
 **Disciplines** are called by their established names and credited to the person who worked each out: structural dynamics (Robert Fritz), natural law (Curt Doolittle), currency design (Arthur Brock), operative traditions (Miguel A. Fernandez). Each has a page of its own under `/disciplines/`, built from `src/data/disciplines.ts`. Every page has the same five parts, in this order:
 

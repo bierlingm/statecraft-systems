@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Drawing from '../../components/Drawing.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import { plates, type Plate } from '../../data/work';
+import { proposition } from '../../data/thesis';
 
 export function getStaticPaths() {
   return plates.map((plate, i) => ({
@@ -17,12 +18,13 @@ interface Props {
   next?: Plate;
 }
 const { plate, prev, next } = Astro.props;
+const bears = proposition(plate.bears);
 ---
 
-<BaseLayout title={plate.title} description={plate.summary}>
+<BaseLayout title={plate.place} description={plate.summary}>
   <section class="wrap page-head plain">
-    <h1>{plate.title}</h1>
-    <p class="lede">{plate.summary}</p>
+    <h1 class="long">{plate.place}</h1>
+    <p class="lede">{plate.holds}</p>
   </section>
 
   <article class="wrap case">
@@ -42,16 +44,17 @@ const { plate, prev, next } = Astro.props;
     <aside aria-label="Facts">
       <dl class="facts">
         {plate.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        <div><dt>Bears on</dt><dd><a href={`/thesis#${bears.n.toLowerCase()}`} style="border-bottom: 2px solid var(--blue);">{bears.n}. {bears.title}</a></dd></div>
       </dl>
     </aside>
 
-    <nav class="pager" aria-label="More work">
+    <nav class="pager" aria-label="More places">
       {prev
         ? <a href={`/work/${prev.slug}`}><span class="t"><span class="arr back" aria-hidden="true"></span>{prev.title}</span></a>
-        : <a href="/work"><span class="t"><span class="arr back" aria-hidden="true"></span>All work</span></a>}
+        : <a href="/work"><span class="t"><span class="arr back" aria-hidden="true"></span>In practice</span></a>}
       {next
         ? <a href={`/work/${next.slug}`}><span class="t">{next.title}<span class="arr" aria-hidden="true"></span></span></a>
-        : <a href="/work"><span class="t">All work<span class="arr" aria-hidden="true"></span></span></a>}
+        : <a href="/work"><span class="t">In practice<span class="arr" aria-hidden="true"></span></span></a>}
     </nav>
   </article>
 

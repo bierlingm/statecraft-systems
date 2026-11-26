@@ -61,17 +61,17 @@ Serves the production build locally for review.
 
 | Path | File | Description |
 |------|------|-------------|
-| `/` | `src/pages/index.astro` | Home (the offering only): hero, what you can ask for, proof, how a build runs, one doorway to the practice, contact |
-| `/work`, `/work/:slug` | `src/pages/work/` | Plates (anonymized client work) from `src/data/work.ts` |
-| `/method` | `src/pages/method.astro` | How a build runs |
+| `/` | `src/pages/index.astro` | Home: the claim, three propositions, the places in practice, the Work with us form |
+| `/work`, `/work/:slug` | `src/pages/work/` | In practice: the places we have built with (described, not named), from `src/data/work.ts`. Each points at a proposition in `src/data/thesis.ts` |
+| `/method` | `src/pages/method.astro` | How a build runs. Linked from the footer and the contact page only |
 | `/instruments` | redirect in `astro.config.mjs` | Removed; leads to `/` |
 | `/werk` | `src/pages/werk.astro` | werk. Not linked from the site or listed in llms.txt, feed or sitemap; kept only because the werk repo links to it |
-| `/practice` | `src/pages/practice.astro` | The company: the craft of good rule, the name, three scales (person, institution, network), who |
-| `/thesis` | `src/pages/thesis/index.astro` | Ten propositions. Names no project or programme |
+| `/practice`, `/operating-records` | redirects in `astro.config.mjs` | Removed; lead to `/thesis` and `/` |
+| `/thesis` | `src/pages/thesis/index.astro`, `src/data/thesis.ts` | Ten propositions and what the name means. Names no project or programme |
 | `/disciplines` | `src/pages/disciplines/index.astro` | The four disciplines as plates, and what each is used for |
 | `/disciplines/:slug` | `src/pages/disciplines/[slug].astro`, `src/data/disciplines.ts` | One discipline: who worked it out, a figure, what it says with checked quotations, how we use it, where our use stops, sources |
 | `/thesis/full` | redirect in `astro.config.mjs` | Removed; leads to `/thesis` |
-| `/contact` | `src/pages/contact.astro` | Contact |
+| `/contact`, `/contact/sent`, `/contact/not-sent` | `src/pages/contact/`, `src/components/Door.astro`, `functions/api/enquiry.ts` | Work with us: the form, which posts to a Pages Function that mails it with `CF_EMAIL_TOKEN` and `CF_ACCOUNT_ID` (to `ENQUIRY_TO`, default m@statecraft.systems) |
 
 Old routes `/approach`, `/services`, `/about` redirect via `public/_redirects`.
 Client rooms and demos under `public/` (`prosser/`, `cashclinic/`, `pnw/`, …) are standalone and untouched by the site design.

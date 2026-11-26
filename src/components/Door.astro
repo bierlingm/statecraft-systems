@@ -1,0 +1,29 @@
+---
+// The door: the three questions every job starts with, and where to reply.
+// A plain form post to /api/enquiry (functions/api/enquiry.ts), which mails it and
+// leads to /contact/sent. It works without JavaScript. The address is the fallback.
+interface Props {
+  email?: string;
+}
+const { email = 'm@statecraft.systems' } = Astro.props;
+---
+
+<form class="door" method="post" action="/api/enquiry">
+  <label for="door-now"><span>What happens now?</span>
+    <textarea id="door-now" name="now" rows="3" required maxlength="4000" placeholder="How the work gets done today."></textarea>
+  </label>
+  <label for="door-want"><span>What should happen instead?</span>
+    <textarea id="door-want" name="want" rows="3" required maxlength="4000" placeholder="What you want to be true."></textarea>
+  </label>
+  <label for="door-who"><span>Who carries it today?</span>
+    <input id="door-who" name="who" type="text" maxlength="400" placeholder="The person it would stop without." />
+  </label>
+  <label for="door-reply"><span>Where can we reply?</span>
+    <input id="door-reply" name="reply" type="email" required maxlength="200" autocomplete="email" placeholder="you@yourplace.com" />
+  </label>
+  <p class="hp" aria-hidden="true"><label for="door-website">Leave this empty <input id="door-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="door-foot">
+    <button class="btn" type="submit">Send</button>
+    <p>Or write to <a href={`mailto:${email}`}>{email}</a>.</p>
+  </div>
+</form>

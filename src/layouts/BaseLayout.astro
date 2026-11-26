@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { SITE_DESCRIPTION } from '../data/site';
+import { plates } from '../data/work';
 
 interface Props {
   title: string;
@@ -29,7 +31,7 @@ const {
 } = Astro.props;
 
 const SITE = 'Statecraft Systems';
-const DEFAULT_DESCRIPTION = 'Statecraft Systems builds the working parts of small institutions: intake, booking, enquiries and the systems behind them.';
+const DEFAULT_DESCRIPTION = SITE_DESCRIPTION;
 const DEFAULT_IMAGE = '/og-default.png';
 const DEFAULT_IMAGE_ALT = 'Statecraft Systems';
 const SITE_URL = 'https://statecraft.systems';
@@ -41,16 +43,14 @@ const ogImage = new URL(image || DEFAULT_IMAGE, SITE_URL).href;
 const ogImageAlt = imageAlt || DEFAULT_IMAGE_ALT;
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-// Two halves. The offering: what can be asked for, the proof, how it runs.
-// The practice: the company, its thesis and its disciplines.
-const offering = [
-  { href: '/work', label: 'Work' },
-  { href: '/method', label: 'Method' },
-];
-const practice = { href: '/practice', label: 'Practice' };
+// Three things: what we hold, where it can be seen in practice, and the door.
+// Method, support, terms and privacy are for people already working with us and sit in the footer.
 const under = (href: string) => path === href || path.startsWith(href + '/');
-const isCurrent = (href: string) => (under(href) ? 'page' : undefined);
-const inPractice = ['/practice', '/thesis', '/disciplines'].some(under) ? 'page' : undefined;
+const current = (...hrefs: string[]) => (hrefs.some(under) ? 'page' : undefined);
+const links = [
+  { href: '/thesis', label: 'Thesis', current: current('/thesis', '/disciplines') },
+  { href: '/work', label: 'In practice', current: current('/work') },
+];
 ---
 
 <!DOCTYPE html>
@@ -96,18 +96,14 @@ const inPractice = ['/practice', '/thesis', '/disciplines'].some(under) ? 'page'
           <span>Statecraft Systems</span>
         </a>
         <nav class="nav" aria-label="Main">
-          {offering.map((item) => <a href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a>)}
-          <span class="sep" aria-hidden="true"></span>
-          <a href={practice.href} aria-current={inPractice}>{practice.label}</a>
-          <a class="btn sm ghost" href="mailto:m@statecraft.systems">Write to us</a>
+          {links.map((item) => <a href={item.href} aria-current={item.current}>{item.label}</a>)}
+          <a class="btn sm ghost" href="/contact">Work with us</a>
         </nav>
         <details class="menu">
           <summary>Menu</summary>
           <ul>
-            {offering.map((item) => <li><a href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a></li>)}
-            <li><a href={practice.href} aria-current={inPractice}>{practice.label}</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="mailto:m@statecraft.systems">Write to us</a></li>
+            {links.map((item) => <li><a href={item.href} aria-current={item.current}>{item.label}</a></li>)}
+            <li><a href="/contact" aria-current={current('/contact')}>Work with us</a></li>
           </ul>
         </details>
       </div>
@@ -120,24 +116,23 @@ const inPractice = ['/practice', '/thesis', '/disciplines'].some(under) ? 'page'
     <footer class="site-footer">
       <nav class="wrap foot" aria-label="Footer">
         <div>
-          <a class="head" href="/#offering">Offering</a>
+          <a class="head" href="/thesis">Thesis</a>
           <ul>
-            <li><a href="/work">Work</a></li>
-            <li><a href="/method">Method</a></li>
-            <li><a href="/operating-records">Operating records</a></li>
+            <li><a href="/thesis">Ten propositions</a></li>
+            <li><a href="/disciplines">Four disciplines</a></li>
           </ul>
         </div>
         <div>
-          <a class="head" href="/practice">Practice</a>
+          <a class="head" href="/work">In practice</a>
           <ul>
-            <li><a href="/thesis">Thesis</a></li>
-            <li><a href="/disciplines">Disciplines</a></li>
+            {plates.map((p) => <li><a href={`/work/${p.slug}`}>{p.place}</a></li>)}
           </ul>
         </div>
         <div>
-          <a class="head" href="/contact">Contact</a>
+          <a class="head" href="/contact">Work with us</a>
           <ul>
             <li><a href={`mailto:${footerEmail}`}>{footerEmail}</a></li>
+            <li><a href="/method">How a build runs</a></li>
             <li><a href="/support">Support for clients</a></li>
           </ul>
         </div>

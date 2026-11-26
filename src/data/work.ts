@@ -1,4 +1,5 @@
-// The plates. Clients are described, not named: every line here must be
+// The places we have built with. Each is named by the place and what it now does for itself,
+// and points at the proposition of the thesis it bears on. Clients are described, not named: every line here must be
 // something Moritz can defend in a direct conversation (see src/content/brand.md).
 
 export interface Plate {
@@ -7,6 +8,14 @@ export interface Plate {
   title: string;
   status: string;
   client: string;
+  /** The place, as a heading. */
+  place: string;
+  /** What the place now does for itself. */
+  holds: string;
+  /** The proposition of the thesis this bears on (src/data/thesis.ts). */
+  bears: string;
+  /** Standing, as a recorded fact. */
+  since: string;
   summary: string;
   facts: [string, string][];
   situation: string[];
@@ -19,6 +28,11 @@ export interface Plate {
 export const plates: Plate[] = [
   {
     slug: 'direct-booking',
+    place: 'A family-owned vacation rental',
+    holds:
+      'The house takes bookings on its own site. Before, it could only be booked through the listing sites, which set the terms and held the guest relationship.',
+    bears: 'IX',
+    since: 'Running since September 2026',
     figure: 'Two listing sites and one guest booking directly, all feeding a single calendar.',
     numeral: 'I',
     title: 'Direct booking',
@@ -49,6 +63,11 @@ export const plates: Plate[] = [
   },
   {
     slug: 'clinical-intake',
+    place: 'A cash-pay telemedicine practice',
+    holds:
+      'A fixed protocol takes the patient’s history, and the physician makes every decision. The system keeps no patient records.',
+    bears: 'II',
+    since: 'Pilot, on synthetic data',
     figure: 'A patient, then a fixed protocol that gathers, then the physician who decides.',
     numeral: 'II',
     title: 'Clinical intake',
@@ -77,6 +96,11 @@ export const plates: Plate[] = [
   },
   {
     slug: 'trade-enquiries',
+    place: 'A regional jobsite-supply wholesaler',
+    holds:
+      'Every request from a contractor arrives in one inbox, and the counter staff run it.',
+    bears: 'IV',
+    since: 'Running since April 2026',
     figure: 'Three people sending requests that arrive in one inbox.',
     numeral: 'III',
     title: 'Trade enquiries',
@@ -104,6 +128,11 @@ export const plates: Plate[] = [
   },
   {
     slug: 'one-page-one-ask',
+    place: 'A child-recovery nonprofit',
+    holds:
+      'Supporters donate unused airline miles, which pay for the operators’ flights. One page carries the steps for each airline.',
+    bears: 'VII',
+    since: 'Running since April 2026',
     figure: 'One page with one thing on it.',
     numeral: 'IV',
     title: 'One page, one ask',

@@ -1,15 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_URL } from '../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Door from '../../components/Door.astro';
+import { SITE_URL } from '../../data/site';
 
 // Each answer restates something said elsewhere on the site (method, terms, support).
 // The FAQPage data below is these questions and answers, word for word.
 const faq = [
-  { q: 'What should the first message say?', a: 'What happens now, what should happen instead, and who does the work today. A few sentences will do.' },
-  { q: 'Who replies?', a: 'Moritz Bierling, the principal, who also does the building.' },
-  { q: 'How long does a build take?', a: 'A small site takes one to three weeks. You get a working version at a private address in the first round and review a new one each round after that.' },
-  { q: 'Who owns what is built?', a: 'You own your domains, content and data, and every account and listing set up for you. That holds whether or not you stay on a plan.' },
-  { q: 'What happens after launch?', a: 'We write down how everything works. You can run it yourself, or keep us on a monthly care plan that either side can cancel with 30 days’ written notice.' },
+  { q: 'Who reads this?', a: 'Moritz Bierling, the principal, who also does the building.' },
+  { q: 'What happens after I send it?', a: 'You get a reply by email. If the work fits, the next step is one conversation with the person who does the job now. The method page describes everything after that.' },
+  { q: 'Who is it for?', a: 'Places run by the people who answer for them, such as a family business, a medical practice, a trade counter or a small charity. We do not work with people who only want to take.' },
+  { q: 'Who owns what is built?', a: 'You own your domains, content and data, and every account and listing set up for you. That holds whether or not we stay involved.' },
 ];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -19,16 +19,21 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout jsonLd={jsonLd} title="Contact" description="Write to Statecraft Systems. Moritz Bierling replies. Includes answers to common questions.">
-  <section class="wrap page-head">
-    <h1>Write to us.</h1>
-    <p class="lede">Tell us what happens now, what should happen instead, and who does the work today. A few sentences will do. Moritz Bierling replies.</p>
-    <a class="btn" href="mailto:m@statecraft.systems">m@statecraft.systems</a>
+<BaseLayout jsonLd={jsonLd} title="Work with us" tone="ground" description="Describe your place to Statecraft Systems: what happens now, what should happen instead, and who carries it today. Moritz Bierling reads every description and replies.">
+  <section class="ground door-page">
+    <div class="wrap door-wrap">
+      <div class="door-lede">
+        <h1 class="statement">Work with us.</h1>
+        <p>Describe the place and what it depends on today. Moritz Bierling reads every description and replies with what we see, and whether we are the right people for it.</p>
+      </div>
+      <Door />
+    </div>
   </section>
 
   <section class="wrap split" aria-labelledby="before-h">
     <div class="left">
       <h2 id="before-h">Common questions.</h2>
+      <a class="link-rule" href="/method">How a build runs</a>
     </div>
     <dl class="right qa">
       {faq.map(({ q, a }) => <div><dt><h3>{q}</h3></dt><dd>{a}</dd></div>)}

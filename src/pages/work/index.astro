@@ -5,12 +5,12 @@ import ContactBlock from '../../components/ContactBlock.astro';
 import { plates } from '../../data/work';
 ---
 
-<BaseLayout title="Work" description="Four recent builds by Statecraft Systems: direct booking, clinical intake, trade enquiries and a donation page for a nonprofit.">
+<BaseLayout title="In practice" description="Four places Statecraft Systems has built with: a family-owned vacation rental, a telemedicine practice, a jobsite-supply wholesaler and a child-recovery nonprofit. Each is run by its own people on systems it owns.">
   <section class="wrap page-head">
-    <h1>Recent work.</h1>
-    <p class="lede">Four recent builds. We describe each client without naming them.</p>
+    <h1>In practice.</h1>
+    <p class="lede">Four places we have built with so far. Three are running and one is a pilot. Each is run by its own people, on systems it owns. We describe them without naming them.</p>
   </section>
-  <section class="wrap plates" aria-label="Plates">
+  <section class="wrap plates" aria-label="Places">
     {plates.map((plate) => <PlateCard plate={plate} />)}
   </section>
   <ContactBlock />
