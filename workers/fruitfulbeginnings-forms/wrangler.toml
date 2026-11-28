@@ -1,5 +1,5 @@
 # fruitfulbeginnings-forms
-# Receives the Fruitful Beginnings application and enrollment forms and
+# Receives the Fruitful Beginnings acquainted and hello forms and
 # emails them with Cloudflare Email Sending. Not deployed by this preview.
 # LAURA_EMAIL is a secret (wrangler secret put LAURA_EMAIL). Do not put
 # Laura's address in this file. Until that secret is set, nothing is sent.

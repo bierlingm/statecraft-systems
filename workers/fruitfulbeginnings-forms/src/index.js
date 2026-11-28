@@ -1,11 +1,14 @@
 // fruitfulbeginnings-forms
-// POST /api/fruitfulbeginnings/submit   application | enrollment
+// POST /api/fruitfulbeginnings/submit   form_type=acquainted | hello
 // GET  /api/fruitfulbeginnings/status   { ready } without revealing LAURA_EMAIL
 //
 // Mail uses the Cloudflare Email Sending binding, same shape as the
 // Prosser Horse Hotel workers: env.EMAIL.send, from rooms@statecraft.systems,
 // replyTo as a plain string. The recipient is the LAURA_EMAIL secret.
 // Until that secret is set, nothing is stored and nothing is sent.
+//
+// Licensing is pending. Mail must not say the home is licensed or that
+// families can already receive help paying.
 
 const ALLOWED = [
   /^https:\/\/statecraft\.systems$/,
@@ -22,46 +25,76 @@ const DEFAULT_FROM = 'rooms@statecraft.systems';
 const MAX_BODY = 100_000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const STATUS_LINE = 'Washington State childcare licensing is pending. Financial assistance for eligible families is pending provider approval.';
 
 const LABELS = {
-  parent_name: 'Parent or guardian name',
-  email: 'Email',
-  phone: 'Phone',
-  child_name: 'Child name',
-  child_dob: 'Child date of birth',
-  potty_trained: 'Potty trained',
+  parent_name: "Parent or guardian's name",
+  name: 'Your name',
+  email: 'Email address',
+  phone: 'Phone number',
+  child_name: "Child's first name",
+  child_age: "Child's age",
+  potty_status: 'Potty-training status',
   start_date: 'Desired start date',
-  days: 'Days needed',
-  hear_about: 'How did you hear about us',
-  dcyf_interest: 'Interest in DCYF child care assistance',
-  message: 'Message',
-  emergency_contact: 'Emergency contact',
-  allergies: 'Allergies or dietary needs',
-  medical_notes: 'Medical notes',
-  authorized_pickup: 'Authorized pickup persons',
-  consent: 'Consent',
+  visit_time: 'Preferred time to visit',
+  days_hours: 'Days and hours of childcare needed',
+  assistance: 'Interest in childcare financial assistance',
+  comments: 'Additional questions or comments',
+  topic: 'How can we help?',
+  message: 'Your message',
 };
 
-const BASE_FIELDS = ['parent_name', 'email', 'phone', 'child_name', 'child_dob', 'potty_trained', 'start_date', 'days', 'dcyf_interest'];
-const OPTIONAL = ['hear_about', 'message', 'allergies', 'medical_notes', 'authorized_pickup'];
-const ENROLL_FIELDS = ['emergency_contact', 'consent'];
+const ENUMS = {
+  child_age: {
+    '3': '3',
+    '4': '4',
+    '5': '5',
+    other: 'Other',
+  },
+  potty_status: {
+    'potty-trained': 'Potty-trained',
+    'in-progress': 'In progress',
+    discuss: 'Prefer to discuss',
+  },
+  assistance: {
+    yes: 'Yes',
+    no: 'No',
+    'learn-more': "I'd like to learn more",
+  },
+  topic: {
+    general: 'General inquiry',
+    enrollment: 'Enrollment and availability',
+    assistance: 'Financial assistance',
+    visit: 'Arrange a visit',
+  },
+};
+
+const FORMS = {
+  acquainted: {
+    required: ['parent_name', 'email', 'phone', 'child_name', 'child_age', 'potty_status', 'start_date', 'visit_time', 'days_hours', 'assistance'],
+    optional: ['comments'],
+  },
+  hello: {
+    required: ['name', 'email', 'topic', 'message'],
+    optional: ['phone'],
+  },
+};
+
 const LIMITS = {
   parent_name: 120,
+  name: 120,
   email: 200,
   phone: 40,
   child_name: 120,
-  child_dob: 10,
-  potty_trained: 3,
+  child_age: 12,
+  potty_status: 20,
   start_date: 10,
-  days: 200,
-  hear_about: 200,
-  dcyf_interest: 3,
+  visit_time: 160,
+  days_hours: 300,
+  assistance: 20,
+  comments: 2000,
+  topic: 20,
   message: 2000,
-  emergency_contact: 500,
-  allergies: 1000,
-  medical_notes: 2000,
-  authorized_pickup: 1000,
-  consent: 3,
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
@@ -91,9 +124,9 @@ function respond(req, origin, body, status) {
     ...cors(origin),
   };
   if (wantsHtml(req)) {
-    const title = body.setup ? 'Forms are being set up' : (body.ok ? 'Form received' : 'Form not sent');
+    const title = body.setup ? 'Not sent yet' : (body.ok ? 'Message received' : 'Not sent');
     headers['Content-Type'] = 'text/html; charset=utf-8';
-    const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title></head><body style="font-family:Georgia,serif;background:#f4efe4;color:#241c16;margin:0;padding:3rem 1.25rem"><main style="max-width:36rem;margin:auto"><h1>${esc(title)}</h1><p>${esc(body.message || '')}</p><p><a href="/fruitfulbeginnings/enroll/">Back</a></p></main></body></html>`;
+    const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title></head><body style="font-family:Georgia,serif;background:#f4efe4;color:#241c16;margin:0;padding:3rem 1.25rem"><main style="max-width:36rem;margin:auto"><h1>${esc(title)}</h1><p>${esc(body.message || '')}</p><p><a href="/fruitfulbeginnings/">Back</a></p></main></body></html>`;
     return new Response(page, { status, headers });
   }
   headers['Content-Type'] = 'application/json; charset=utf-8';
@@ -152,15 +185,15 @@ async function readFields(req) {
 }
 
 function validate(fields) {
-  const form = fields.form === 'enrollment' ? 'enrollment' : (fields.form === 'application' ? 'application' : '');
+  const form = FORMS[fields.form_type] ? fields.form_type : '';
   const problems = [];
-  if (!form) problems.push('which form this is');
-  const required = form === 'enrollment' ? [...BASE_FIELDS, ...ENROLL_FIELDS] : BASE_FIELDS;
-  const values = {};
-  for (const key of [...required, ...OPTIONAL]) {
+  if (!form) problems.push('which note this is');
+  const spec = FORMS[form] || { required: [], optional: [] };
+  const values = { form_type: form };
+  for (const key of [...spec.required, ...spec.optional]) {
     values[key] = clean(fields[key], LIMITS[key] || 500);
   }
-  for (const key of required) {
+  for (const key of spec.required) {
     if (!values[key]) problems.push(LABELS[key]);
   }
   if (values.email && !EMAIL_RE.test(values.email)) problems.push('a valid email');
@@ -168,48 +201,43 @@ function validate(fields) {
     const digits = values.phone.replace(/\D/g, '');
     if (digits.length < 7 || digits.length > 15) problems.push('a phone number');
   }
-  if (values.child_dob && !DATE_RE.test(values.child_dob)) problems.push('the child’s date of birth');
   if (values.start_date && !DATE_RE.test(values.start_date)) problems.push('a desired start date');
-  if (values.potty_trained && !['yes', 'no'].includes(values.potty_trained)) problems.push('whether the child is potty trained');
-  if (values.dcyf_interest && !['yes', 'no'].includes(values.dcyf_interest)) problems.push('whether you are interested in DCYF child care assistance');
-  if (form === 'enrollment' && values.consent && values.consent !== 'yes') problems.push('the consent checkbox');
+  for (const key of Object.keys(ENUMS)) {
+    if (values[key] && !ENUMS[key][values[key]]) problems.push(LABELS[key]);
+  }
   return { form, values, problems };
 }
 
 function display(key, value) {
-  if (key === 'potty_trained' || key === 'dcyf_interest') return value === 'yes' ? 'Yes' : 'No';
-  if (key === 'consent') return 'Yes. The sender confirmed what they wrote is true.';
+  if (ENUMS[key]) return ENUMS[key][value] || value;
   return value;
 }
 
 function mailFor(form, values, id, at) {
-  const keys = [
-    ...BASE_FIELDS,
-    'hear_about',
-    'message',
-    ...(form === 'enrollment' ? [...ENROLL_FIELDS, 'allergies', 'medical_notes', 'authorized_pickup'] : []),
-  ];
-  const rows = keys.filter((key) => values[key]).map((key) => [LABELS[key], display(key, values[key])]);
-  const who = values.parent_name;
+  const spec = FORMS[form];
+  const rows = [...spec.required, ...spec.optional]
+    .filter((key) => values[key])
+    .map((key) => [LABELS[key], display(key, values[key])]);
+  const who = values.parent_name || values.name || 'Someone';
   const subject = `Fruitful Beginnings ${form}: ${who}`.replace(/[\r\n]/g, ' ').slice(0, 150);
   const text = [
-    `New ${form} for Fruitful Beginnings.`,
+    `New ${form} for Fruitful Beginnings Childcare.`,
     `From: ${who}`,
     `Reference: ${id}`,
     `Received: ${at}`,
     '',
     ...rows.map(([label, value]) => `${label}:\n${value}`),
     '',
-    'Fruitful Beginnings is licensed and DCYF approved. Qualified families may receive help paying.',
+    STATUS_LINE,
   ].join('\n');
-  const html = `<p>New <b>${esc(form)}</b> for Fruitful Beginnings.</p><p>From: ${esc(who)}<br>Reference: ${esc(id)}<br>Received: ${esc(at)}</p><table style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:#555"><b>${esc(label)}</b></td><td style="padding:6px 0;white-space:pre-wrap">${esc(value)}</td></tr>`).join('')}</table><p>Fruitful Beginnings is licensed and DCYF approved. Qualified families may receive help paying.</p>`;
+  const html = `<p>New <b>${esc(form)}</b> for Fruitful Beginnings Childcare.</p><p>From: ${esc(who)}<br>Reference: ${esc(id)}<br>Received: ${esc(at)}</p><table style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:#555"><b>${esc(label)}</b></td><td style="padding:6px 0;white-space:pre-wrap">${esc(value)}</td></tr>`).join('')}</table><p>${esc(STATUS_LINE)}</p>`;
   return { subject, text, html, replyTo: EMAIL_RE.test(values.email) ? values.email : '' };
 }
 
 async function submit(req, env, origin) {
   const parsed = await readFields(req);
-  if (parsed.error === 'too-large') return respond(req, origin, { ok: false, message: 'That form is too large to send.' }, 413);
-  if (parsed.error) return respond(req, origin, { ok: false, message: 'Could not read the form.' }, 400);
+  if (parsed.error === 'too-large') return respond(req, origin, { ok: false, message: 'That is too long to send. Please shorten it and try again.' }, 413);
+  if (parsed.error) return respond(req, origin, { ok: false, message: 'This did not send. Please try again.' }, 400);
 
   if (clean(parsed.fields.website, 500)) {
     log('honeypot');
@@ -272,7 +300,7 @@ export default {
 
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (origin && !ALLOWED.some((rule) => rule.test(origin))) {
-      return respond(req, origin, { ok: false, message: 'This form only accepts notes from the Fruitful Beginnings preview.' }, 403);
+      return respond(req, origin, { ok: false, message: 'This note could not be accepted from that address.' }, 403);
     }
 
     if (path === '/api/fruitfulbeginnings/status' && req.method === 'GET') {

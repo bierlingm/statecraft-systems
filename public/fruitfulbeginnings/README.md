@@ -1,50 +1,49 @@
 # Fruitful Beginnings
 
-A preview for Laura Sabin’s licensed in-home day care. Pages are `noindex`. Nothing here states hours, rates, a street address, a phone number, or a license number, because those have not been provided. Drawings of the orchard, the house, and a blueberry branch hold the places where photographs will go. The only visible note that this is a preview is the ribbon at the top of each page.
+A preview for Laura Sabin’s home childcare in North Prosser, Washington. Pages are `noindex`. Tyler’s early drafts (November 2026) are the source of the words. He expects to slim them, and maybe fold some tabs together, later. Drawings of the orchard, the house, the table, and the yard hold the places where Laura’s photographs will go. The only visible note that this is a preview is the ribbon at the top of each page.
 
-## The core
+## The story
 
-The reader is a parent, usually working at one of the farms, orchards, or vineyards within 5 to 8 miles, with a child ages 3 to 5. Their real options are driving into town to a sterile center, or an unlicensed neighbor with no financial help. Their worries: is my child safe, known, and loved; fed well; outside and learning; can I afford it; is it close to where I work. Fruitful Beginnings answers all of these in one place.
+Fruitful Beginnings Childcare is a small Christian home for potty-trained children ages 3 to 5, among organic blueberry fields at the foot of Rattlesnake Mountain. The line is “Faith, family and a childhood worth cherishing.” The hero is “Little Roots. Fruitful Beginnings.”
 
-## The perspective
+Laura grew up on a ranch in North Idaho in a large Christian family with eleven siblings, and she cared for nieces and nephews. That is her welcome, in her first person. The philosophy is the Fruit of the Spirit (Galatians 5:22–23): love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.
 
-A country childhood is not a compromise. It is one of the best starts a child can get. Laura is offering the childhood she had: she grew up in a large Christian family in rural Idaho, where there was always a full table, room to run, and older and younger children growing up together. Now she opens her own home on an organic blueberry orchard below Rattlesnake Mountain to a small group of children. It is also the real thing, not a backyard arrangement: licensed and DCYF approved, so qualified working families can get help paying. The name carries the idea: good beginnings, like anything growing, need good ground, sun, patience, and care. Use this lightly. It is a thread through the site, not a pun on every line.
+Washington State childcare licensing is **pending**. Financial assistance for eligible families is **pending provider approval**. Do not say the home is licensed, DCYF approved, or that families can already receive help paying. On Joining Our Family, Working Connections Child Care is named, with Washington’s own explanation of the program, and the sentence “We are working toward licensing and participation in this program…”
+
+Hours are Monday–Friday, 7:00 AM–5:00 PM. Visits are by appointment only, and a visit is required before enrollment. There is no price on the site. Tuition is “Contact us for tuition and availability.”
 
 ## The voice
 
-Warm, plain, and confident. Speak directly to parents (“your child”, “you”). The Home welcome is in Laura’s first person and signed Laura. That note is draft, pending her approval, and the draft mark lives in an HTML comment only. No hedging, no disclaimers about what a form does not do, no “photo coming soon”, and no talk about the website itself. Never invent hours, rates, an address, license numbers, testimonials, staff, or religious claims beyond the facts.
+Warm, plain, and spoken to parents. Their sentences stay as written. Light polish is only for consistency: typographic apostrophes, the shared header and footer, and drawing captions that name the place. Do not add facts they did not write. Do not print notes about the website, stock photos, or forms that “do not send.”
 
-## The arc
+## The pages
 
-1. Home, “A good start, close to home.” Hero: in-home day care on a blueberry orchard below Rattlesnake Mountain, for a small group of children ages 3 to 5, licensed and DCYF approved. Then Laura’s welcome. Then “What your child’s day is made of”: a home, not a center; meals cooked from scratch at the family table; a big yard and open country; a small group where every child is known. Then the trust band: licensed and DCYF approved, so families who qualify can get help paying while their child gets the same care as everyone else. Close by inviting them to come see the place and meet Laura.
-2. Home Comforts, “The place.” A guided walk through the house, the kitchen table, the yard, the orchard rows, and the mountain. Each stop says what it means for a child, as a calm description, not a promise of activities we do not know about.
-3. Our Daily Rhythm, “A steady, unhurried day.” Why rhythm matters, then morning, midday, and afternoon, with no invented clock times. A calendar card for closures and holidays. Missing times stay in HTML comments.
-4. Enroll, “Start with a conversation.” One warm paragraph, then the assistance block, then two tabs: “Tell us about your family” and “Enrollment.” Success: “Thank you. Laura will be in touch soon.” If mail is not connected yet, the worker’s reply stays honest and quiet. The “Before you send” aside does not exist.
-5. Contact, “Come see it for yourself.” An invitation to visit. Contact values that Laura has not given yet are HTML comments. The cards use neutral labels, such as “Email Laura”, and open Enroll until the real values exist.
+1. Home. Hero, welcome, Meet Laura, Our Philosophy, What Makes Us Different (including the two pending lines), Come Visit Us.
+2. Home Comforts. The countryside, a home away from home, the kitchen table, room to roam, country living, small by intention.
+3. Our Daily Rhythm. Their timed day, the balance of the day, four pillars, Let Children Be Children, Growing with the Seasons, and January 2027 with no events yet.
+4. Joining Our Family (`/fruitfulbeginnings/joining/`). Enrollment at a Glance, four steps, Working Connections Child Care, the Let’s Get Acquainted form, and Formal Enrollment. `/fruitfulbeginnings/enroll/` only points here. Sensitive information is not collected on this form.
+5. Contact Us. Call or text, a message, a visit, the countryside, hours, and Send Us a Little Hello. Phone, email, and Facebook are placeholders until Laura confirms them.
 
-## Still needed from Laura
+## Still needed from Laura and Tyler
 
-- Photos of Laura
-- Photos of the house, meals, the yard, and the scenery
-- Hours
-- Rates
-- Address, and how she wants the service area worded
-- DCYF license details (the pages say only that the day care is licensed and DCYF approved)
-- Laura’s email, the form recipient (`LAURA_EMAIL` on `workers/fruitfulbeginnings-forms` — not set)
-- The daily schedule, including clock times
-- Calendar closures and holidays
-- Contact links: email, phone, Facebook, and a map
-- Approval of the draft welcome, written in her first person
-- Domain choice
+- Photographs of Laura, the house, meals, the yard, and the scenery
+- Phone number
+- Email address, including the form recipient (`LAURA_EMAIL` on `workers/fruitfulbeginnings-forms` — not set)
+- Facebook link
+- License status and license number, once granted
+- Working Connections Child Care provider approval
+- Holiday closures, and any events for the calendar
+- Domain
+- Laura’s approval of these words, including the first-person welcome and any edits made while setting the type
 
 ## Forms
 
-Both forms post to `/api/fruitfulbeginnings/submit`. Until `LAURA_EMAIL` is set, the endpoint answers that the note could not be sent just yet, and sends nothing. See `workers/fruitfulbeginnings-forms/README.md`.
+Let’s Get Acquainted (`form_type=acquainted`) and Send Us a Little Hello (`form_type=hello`) post to `/api/fruitfulbeginnings/submit`. Until `LAURA_EMAIL` is set, the endpoint answers that the note could not be sent just yet, and sends nothing. See `workers/fruitfulbeginnings-forms/README.md`. The worker is not deployed.
 
 ## Before this is public
 
 These shared files were left unchanged on purpose. When the preview should follow the other rooms:
 
 - `public/robots.txt` — add `Disallow: /fruitfulbeginnings` in both the AI-search group and the `User-agent: *` group. `public/fruitfulbeginnings/robots.txt` is not the file crawlers read.
-- `public/_redirects` — optional, matching the other rooms: `/fruitfulbeginnings /fruitfulbeginnings/index.html 200` (and the same for `/comforts`, `/rhythm`, `/enroll`, and `/contact` if a directory index is not enough).
+- `public/_redirects` — optional, matching the other rooms. `/fruitfulbeginnings/enroll/` is a page inside this room that points at `/fruitfulbeginnings/joining/`, because the shared redirects file was not edited.
 - `public/sitemap.xml` — do not list these pages while they are `noindex`.

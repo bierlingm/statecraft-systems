@@ -2,19 +2,27 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from './index.js';
 
-const application = {
-  form: 'application',
+const acquainted = {
+  form_type: 'acquainted',
   parent_name: 'Alex Parent',
   email: 'alex@example.com',
   phone: '555-010-0199',
-  child_name: 'Sam Child',
-  child_dob: '2022-04-02',
-  potty_trained: 'yes',
-  start_date: '2026-12-01',
-  days: 'Three weekdays, still to confirm with Laura',
-  hear_about: 'A neighbor',
-  dcyf_interest: 'no',
-  message: 'Hello & welcome <there>',
+  child_name: 'Sam',
+  child_age: '4',
+  potty_status: 'potty-trained',
+  start_date: '2027-01-04',
+  visit_time: 'A Tuesday afternoon',
+  days_hours: 'Monday to Friday, 7:30 to 4:30',
+  assistance: 'learn-more',
+  comments: 'Hello & welcome <there>',
+};
+
+const hello = {
+  form_type: 'hello',
+  name: 'Alex Parent',
+  email: 'alex@example.com',
+  topic: 'visit',
+  message: 'We would like to come see the home.',
 };
 
 function request(path, { method = 'GET', body, headers = {}, origin = 'https://statecraft.systems' } = {}) {
@@ -42,7 +50,7 @@ test('status stays unready until LAURA_EMAIL and the email binding exist', async
 test('a real submission is not sent when LAURA_EMAIL is unset', async () => {
   const sent = [];
   const env = { EMAIL: { async send(message) { sent.push(message); } } };
-  const res = await worker.fetch(request('/api/fruitfulbeginnings/submit', { method: 'POST', body: application }), env);
+  const res = await worker.fetch(request('/api/fruitfulbeginnings/submit', { method: 'POST', body: acquainted }), env);
   const body = await res.json();
   assert.equal(res.status, 200);
   assert.equal(body.ok, false);
@@ -59,7 +67,7 @@ test('honeypot submissions look successful and are not mailed', async () => {
   };
   const res = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
     method: 'POST',
-    body: { ...application, website: 'https://spam.example' },
+    body: { ...acquainted, website: 'https://spam.example' },
   }), env);
   const body = await res.json();
   assert.equal(res.status, 200);
@@ -67,7 +75,7 @@ test('honeypot submissions look successful and are not mailed', async () => {
   assert.equal(sent.length, 0);
 });
 
-test('a complete application is mailed to LAURA_EMAIL with a string replyTo', async () => {
+test('a complete acquainted note is mailed with a string replyTo and no license claim', async () => {
   const sent = [];
   const env = {
     LAURA_EMAIL: '  laura@example.com  ',
@@ -76,7 +84,7 @@ test('a complete application is mailed to LAURA_EMAIL with a string replyTo', as
   };
   const res = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
     method: 'POST',
-    body: { ...application, parent_name: 'Alex <Parent>' },
+    body: { ...acquainted, parent_name: 'Alex <Parent>' },
   }), env);
   const body = await res.json();
   assert.equal(res.status, 201);
@@ -86,54 +94,70 @@ test('a complete application is mailed to LAURA_EMAIL with a string replyTo', as
   assert.equal(sent[0].replyTo, 'alex@example.com');
   assert.equal(typeof sent[0].replyTo, 'string');
   assert.deepEqual(sent[0].from, { email: 'rooms@statecraft.systems', name: 'Fruitful Beginnings' });
-  assert.match(sent[0].subject, /application: Alex <Parent>/);
+  assert.match(sent[0].subject, /acquainted: Alex <Parent>/);
   assert.match(sent[0].html, /Alex &lt;Parent&gt;/);
   assert.equal(sent[0].html.includes('<Parent>'), false);
   assert.match(sent[0].text, /Hello & welcome <there>/);
+  assert.match(sent[0].text, /I'd like to learn more/);
+  assert.match(sent[0].text, /Potty-trained/);
+  assert.match(sent[0].text, /licensing is pending/i);
+  assert.equal(/licensed and DCYF approved/i.test(sent[0].text + sent[0].html), false);
 });
 
-test('enrollment requires the extra care fields and the consent checkbox', async () => {
+test('a hello note does not require a phone, and a missing message is refused', async () => {
   const env = {
     LAURA_EMAIL: 'laura@example.com',
     EMAIL: { async send() { return { messageId: 'msg-2' }; } },
   };
   const missing = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
     method: 'POST',
-    body: { ...application, form: 'enrollment' },
+    body: { ...hello, message: '' },
   }), env);
   const missingBody = await missing.json();
   assert.equal(missing.status, 400);
-  assert.match(missingBody.message, /Emergency contact/);
-  assert.match(missingBody.message, /Consent/);
+  assert.match(missingBody.message, /Your message/);
 
   const sent = [];
   env.EMAIL = { async send(message) { sent.push(message); return { messageId: 'msg-3' }; } };
-  const ok = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
-    method: 'POST',
-    body: {
-      ...application,
-      form: 'enrollment',
-      emergency_contact: 'Jordan Parent',
-      allergies: 'Strawberries',
-      medical_notes: 'Inhaler kept at home',
-      authorized_pickup: 'Jordan Parent',
-      consent: 'yes',
-    },
-  }), env);
+  const ok = await worker.fetch(request('/api/fruitfulbeginnings/submit', { method: 'POST', body: hello }), env);
   assert.equal(ok.status, 201);
-  assert.match(sent[0].text, /Strawberries/);
-  assert.match(sent[0].subject, /^Fruitful Beginnings enrollment:/);
+  assert.match(sent[0].subject, /^Fruitful Beginnings hello:/);
+  assert.match(sent[0].text, /Arrange a visit/);
+  assert.equal(sent[0].text.includes('Phone number:'), false);
+});
+
+test('an acquainted note requires the family fields and rejects an unknown age', async () => {
+  const env = {
+    LAURA_EMAIL: 'laura@example.com',
+    EMAIL: { async send() { return { messageId: 'msg-4' }; } },
+  };
+  const missing = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
+    method: 'POST',
+    body: { form_type: 'acquainted', parent_name: 'Alex', email: 'alex@example.com' },
+  }), env);
+  const missingBody = await missing.json();
+  assert.equal(missing.status, 400);
+  assert.match(missingBody.message, /Child's first name/);
+  assert.match(missingBody.message, /Potty-training status/);
+
+  const badAge = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
+    method: 'POST',
+    body: { ...acquainted, child_age: '2' },
+  }), env);
+  const badBody = await badAge.json();
+  assert.equal(badAge.status, 400);
+  assert.match(badBody.message, /Child's age/);
 });
 
 test('other origins are refused and a failed send is not reported as delivered', async () => {
   const forbidden = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
     method: 'POST',
-    body: application,
+    body: hello,
     origin: 'https://example.com',
   }), { LAURA_EMAIL: 'laura@example.com', EMAIL: { async send() {} } });
   assert.equal(forbidden.status, 403);
 
-  const failed = await worker.fetch(request('/api/fruitfulbeginnings/submit', { method: 'POST', body: application }), {
+  const failed = await worker.fetch(request('/api/fruitfulbeginnings/submit', { method: 'POST', body: hello }), {
     LAURA_EMAIL: 'laura@example.com',
     EMAIL: { async send() { throw Object.assign(new Error('mailbox unavailable'), { code: 'send_failed' }); } },
   });
@@ -146,7 +170,7 @@ test('other origins are refused and a failed send is not reported as delivered',
 test('a browser form post without JavaScript gets an HTML page', async () => {
   const res = await worker.fetch(request('/api/fruitfulbeginnings/submit', {
     method: 'POST',
-    body: application,
+    body: hello,
     headers: { accept: 'text/html' },
   }), {});
   const html = await res.text();

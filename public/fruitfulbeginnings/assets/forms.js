@@ -55,4 +55,10 @@ for (const form of document.querySelectorAll("form[data-mail]")) {
   });
 }
 
+const topic = new URLSearchParams(window.location.search).get("topic");
+const topicSelect = document.querySelector("[data-topic]");
+if (topic && topicSelect && [...topicSelect.options].some((option) => option.value === topic)) {
+  topicSelect.value = topic;
+}
+
 refreshNotice();

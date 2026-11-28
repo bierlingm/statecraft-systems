@@ -1,6 +1,6 @@
 # fruitfulbeginnings-forms
 
-Receives the two forms on the Fruitful Beginnings preview (`/fruitfulbeginnings/enroll/`) and emails them with Cloudflare Email Sending.
+Receives the two forms on the Fruitful Beginnings preview (`/fruitfulbeginnings/joining/` and `/fruitfulbeginnings/contact/`) and emails them with Cloudflare Email Sending.
 
 This worker is **not deployed**. No secret is set.
 
@@ -8,7 +8,7 @@ This worker is **not deployed**. No secret is set.
 
 | Method | Path | Behavior |
 |---|---|---|
-| `POST` | `/api/fruitfulbeginnings/submit` | Application (`form=application`) or enrollment (`form=enrollment`) |
+| `POST` | `/api/fruitfulbeginnings/submit` | Let’s Get Acquainted (`form_type=acquainted`) or Send Us a Little Hello (`form_type=hello`) |
 | `GET` | `/api/fruitfulbeginnings/status` | `{ ready: true/false }` so the page can tell whether mail is connected. The address itself is never returned. |
 
 Spam: a honeypot field named `website`. If it is filled, the response is `{ ok: true }` and nothing is sent.
@@ -38,7 +38,7 @@ Do this only when asked to deploy. Nothing here deploys the worker or sets the s
 
    That route is commented in `wrangler.toml` so a casual deploy does not claim it early. Add it when you deploy.
 
-5. Open `/fruitfulbeginnings/enroll/`. The notice should change from “forms are being set up” to say a submission is emailed to Laura. Send a test application and confirm it arrives, with reply going to the address typed in the form.
+5. Open `/fruitfulbeginnings/joining/` and `/fruitfulbeginnings/contact/`. Send a test note and confirm it arrives, with reply going to the address typed in the form. The mail says licensing is pending. It does not say the home is already licensed or that help paying is already available.
 
 The page already posts to `/api/fruitfulbeginnings/submit`. No page change is required once the route and secret exist.
 
