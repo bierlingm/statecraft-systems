@@ -1,0 +1,38 @@
+# fruitfulbeginnings-forms
+# Receives Fruitful Beginnings inquiries (visit, plus legacy acquainted/hello),
+# backs them up to KV (SUBMISSIONS), and emails them via Cloudflare Email Sending.
+# LAURA_EMAIL is a secret (wrangler secret put LAURA_EMAIL) — temporarily routed
+# to Tyler Sabin until Laura's dedicated address is confirmed.
+name = "fruitfulbeginnings-forms"
+main = "src/index.js"
+compatibility_date = "2026-11-16"
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["rooms@statecraft.systems"]
+
+[vars]
+NOTIFY_FROM = "rooms@statecraft.systems"
+# Add Laura's custom domain(s) here when live (comma-separated):
+# ALLOWED_ORIGINS = "https://fruitfulbeginningschildcare.com,https://www.fruitfulbeginningschildcare.com"
+
+# Back up every valid submission before sending email (create with:
+# npx wrangler kv namespace create SUBMISSIONS, then paste id below):
+# [[kv_namespaces]]
+# binding = "SUBMISSIONS"
+# id = "..."
+
+[[routes]]
+pattern = "statecraft.systems/api/fruitfulbeginnings/*"
+zone_name = "statecraft.systems"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
