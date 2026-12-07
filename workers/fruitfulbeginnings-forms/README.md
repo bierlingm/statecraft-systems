@@ -24,14 +24,26 @@ Configured with `cloudflare.config.ts` for Cloudflare’s **`cf`** CLI (not Wran
 ```bash
 cd workers/fruitfulbeginnings-forms
 npm install
-npx cf auth login                               # once, if not signed in
-npx cf deploy                                   # auto-provisions SUBMISSIONS KV + binds route
-npx cf workers secrets update LAURA_EMAIL \
-  --worker fruitfulbeginnings-forms \
-  --text "tjsab040@gmail.com"                   # temporary: Tyler Sabin until Laura's inbox is ready
+cf auth login                                   # once, if not signed in
+cf deploy                                       # auto-provisions SUBMISSIONS KV + binds route
 ```
 
-Switching to Laura’s dedicated email later is the same one-line `cf workers secrets update LAURA_EMAIL` command.
+For a **brand-new** Worker deploy where `LAURA_EMAIL` does not yet exist on Cloudflare, supply it on first deploy via `--secrets-file`:
+
+```bash
+printf 'LAURA_EMAIL=%s\n' 'recipient@example.com' > /tmp/fb.env
+cf deploy --secrets-file /tmp/fb.env
+rm -f /tmp/fb.env
+```
+
+Once deployed, switching `LAURA_EMAIL` from Tyler Sabin to Laura’s dedicated email later is a one-line command:
+
+```bash
+cf workers secrets update LAURA_EMAIL \
+  --worker fruitfulbeginnings-forms \
+  --type secret_text \
+  --text "laura@example.com"
+```
 
 ## Checks
 

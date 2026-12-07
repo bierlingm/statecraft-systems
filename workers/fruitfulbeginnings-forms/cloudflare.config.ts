@@ -27,7 +27,9 @@ export default defineConfig({
 			// Add Laura's custom domain(s) here when live (comma-separated):
 			// ALLOWED_ORIGINS: bindings.text("https://fruitfulbeginningschildcare.com,https://www.fruitfulbeginningschildcare.com"),
 			LAURA_EMAIL: bindings.secret(),
-			SUBMISSIONS: bindings.kv(),
+			SUBMISSIONS: bindings.kv({
+				id: "736d56f0e65d43e093186f1ce6ce8457",
+			}),
 			EMAIL: bindings.sendEmail({
 				allowedSenderAddresses: [
 					"rooms@statecraft.systems",

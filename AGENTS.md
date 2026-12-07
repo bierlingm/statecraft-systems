@@ -7,8 +7,8 @@ This repository uses Cloudflare’s unified **`cf`** CLI (install globally with 
 - **Auth:** `npx cf auth login` · `npx cf auth whoami`
 - **Command discovery:** `npx cf cli search "<action and resource>"` (keep queries anonymous — never pass domains, emails, tokens, or account IDs)
 - **Worker config:** TypeScript `cloudflare.config.ts` (`defineConfig`, `bindings`, `triggers` from `"cf/config"`) bundled with `@cloudflare/vite-plugin` + `vite`
-- **Build & deploy Worker:** `npx cf build` · `npx cf deploy` (auto-provisions `bindings.kv()`, etc. by default)
-- **Worker secrets:** `npx cf workers secrets update <NAME> --worker <WORKER> --text "<value>"`
+- **Build & deploy Worker:** `npx cf build` · `npx cf deploy` (auto-provisions `bindings.kv()`, etc. by default; on a brand-new Worker that declares `bindings.secret()`, pass `--secrets-file <path>` on the first deploy)
+- **Worker secrets (subsequent updates):** `npx cf workers secrets update <NAME> --worker <WORKER> --type secret_text --text "<value>"`
 - **KV namespaces:** `npx cf kv namespaces create --title <NAME>`
 - **Live logs:** `npx cf observability tail --worker <WORKER>`
 - **Pages:** `statecraft.systems` auto-deploys from `master` via Cloudflare Pages Git integration; manual deploy fallback is `npx cf pages deploy dist`

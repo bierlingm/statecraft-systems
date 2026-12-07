@@ -21,13 +21,13 @@ npm install
 # - name ("PROJECT-api")
 # - ALLOWED_ORIGIN, NOTIFY_TO, NOTIFY_FROM, PAGES_TARGET, BUNDLE_URL
 
-# Deploy (auto-provisions the SUBMISSIONS KV namespace)
-npx cf deploy
+# First deploy (auto-provisions SUBMISSIONS KV + supplies required secrets)
+# Put RESEND_API_KEY=... (and optional ADMIN_TOKEN / SLACK_WEBHOOK) in a temp file, then delete it:
+npx cf deploy --secrets-file /tmp/worker-secrets.env
+rm -f /tmp/worker-secrets.env
 
-# Set secrets
-npx cf workers secrets update RESEND_API_KEY --worker <PROJECT>-api --text "<key>"
-npx cf workers secrets update ADMIN_TOKEN    --worker <PROJECT>-api --text "<token>"   # optional
-npx cf workers secrets update SLACK_WEBHOOK  --worker <PROJECT>-api --text "<url>"     # optional
+# Updating a secret later
+npx cf workers secrets update RESEND_API_KEY --worker <PROJECT>-api --type secret_text --text "<key>"
 ```
 
 Then strip out the bits you don't need. `path-choice` is YVS-specific (Path A/B picker) — drop it if the project doesn't have a go-live ceremony.
