@@ -4,7 +4,7 @@ The same DNS dance happens for every static site Statecraft Systems hosts on Clo
 
 ## Auto-deploy is the default
 
-For all sites under `~/werk/repos/`, Cloudflare Pages is wired to the GitHub repo and auto-deploys on push to the production branch. You only manually `wrangler pages deploy` if the GitHub integration is down or you want to ship a non-production branch as a preview. Workers (the `worker/` subdirs) are **not** auto-deployed — those always need `wrangler deploy`.
+For all sites under `~/werk/repos/`, Cloudflare Pages is wired to the GitHub repo and auto-deploys on push to the production branch. You only manually `npx cf pages deploy` if the GitHub integration is down or you want to ship a non-production branch as a preview. Workers (the `workers/` subdirs) are **not** auto-deployed — those always need `npx cf deploy`.
 
 ## Default setup (Cloudflare-managed registrar)
 

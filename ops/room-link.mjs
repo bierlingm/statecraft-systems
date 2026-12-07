@@ -6,8 +6,8 @@
  *   PNW_ROOM_SECRET=... node ops/room-link.mjs ben
  *   RUNCIBLE_ROOM_SECRET=... ROOM=runcible node ops/room-link.mjs guest
  *
- * The secret is the same value set on the Pages project:
- *   npx wrangler pages secret put PNW_ROOM_SECRET --project-name statecraft-systems
+ * The secret is the same value configured on the Cloudflare Pages project
+ * (via Cloudflare dashboard or `npx cf pages edit statecraft-systems`).
  */
 import { webcrypto as crypto } from 'node:crypto';
 

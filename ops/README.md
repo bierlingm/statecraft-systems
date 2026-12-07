@@ -2,10 +2,12 @@
 
 Operational scaffolding for Statecraft Systems hosting work — the patterns reused across client/incubator sites that live under or graduate from `statecraft.systems`.
 
+We use Cloudflare’s **`cf`** CLI (not Wrangler) with typed `cloudflare.config.ts` configs.
+
 ## Contents
 
 - **`dns-playbook.md`** — DNS setup the same way every time (apex CNAME, www, Cloudflare Pages custom domain dance).
-- **`intake-worker-template/`** — copy-paste Cloudflare Worker for sites that need a contact/intake form. Stores submissions in KV, emails via Resend, optional Slack webhook, optional Path A/B picker. Cribbed from `repos/yakimavalleysupply.com/worker/`.
+- **`intake-worker-template/`** — copy-paste Cloudflare Worker (`cloudflare.config.ts` + `cf`) for sites that need a contact/intake form. Stores submissions in KV, emails via Resend, optional Slack webhook, optional Path A/B picker.
 
 ## How to use the worker template
 
@@ -13,22 +15,19 @@ Operational scaffolding for Statecraft Systems hosting work — the patterns reu
 # Copy, don't symlink — each project owns its worker
 cp -r ~/werk/repos/statecraft.systems/ops/intake-worker-template ~/werk/repos/<your-domain>/worker
 cd ~/werk/repos/<your-domain>/worker
+npm install
 
-# Replace placeholders
-# - PROJECT in wrangler.toml `name`
-# - PROJECT-DOMAIN throughout wrangler.toml
-# - PROJECT-website.pages.dev (the actual Pages target)
-# - REPLACE_WITH_KV_ID / REPLACE_WITH_KV_PREVIEW_ID after running:
-npx wrangler kv namespace create "SUBMISSIONS"
-npx wrangler kv namespace create "SUBMISSIONS" --preview
+# Update placeholders in cloudflare.config.ts:
+# - name ("PROJECT-api")
+# - ALLOWED_ORIGIN, NOTIFY_TO, NOTIFY_FROM, PAGES_TARGET, BUNDLE_URL
+
+# Deploy (auto-provisions the SUBMISSIONS KV namespace)
+npx cf deploy
 
 # Set secrets
-npx wrangler secret put RESEND_API_KEY
-npx wrangler secret put ADMIN_TOKEN          # optional
-npx wrangler secret put SLACK_WEBHOOK        # optional
-
-# Deploy
-npx wrangler deploy
+npx cf workers secrets update RESEND_API_KEY --worker <PROJECT>-api --text "<key>"
+npx cf workers secrets update ADMIN_TOKEN    --worker <PROJECT>-api --text "<token>"   # optional
+npx cf workers secrets update SLACK_WEBHOOK  --worker <PROJECT>-api --text "<url>"     # optional
 ```
 
 Then strip out the bits you don't need. `path-choice` is YVS-specific (Path A/B picker) — drop it if the project doesn't have a go-live ceremony.
