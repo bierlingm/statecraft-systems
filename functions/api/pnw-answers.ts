@@ -9,12 +9,15 @@
  *   - pnw:latest:<reviewer-id> -> pointer to most recent submission for this reviewer
  *   - pnw:index -> JSON array of all submission IDs (append-only log)
  *
+ * On each new (non-duplicate) submission, an email notification is sent to contact@statecraft.systems.
+ *
  * To read all answers: wrangler kv:key list --namespace-id <INTAKE_FORMS> --prefix "pnw:submission:"
  * then wrangler kv:key get --namespace-id <INTAKE_FORMS> "pnw:submission:<uuid>"
  */
 import { RoomEnv, guestFrom, ready } from '../lib/room';
+import { NotifyEnv, sendSubmissionNotification } from '../lib/notify';
 
-interface IntakeEnv extends RoomEnv {
+interface IntakeEnv extends RoomEnv, NotifyEnv {
   INTAKE_FORMS?: KVNamespace;
 }
 
@@ -209,6 +212,12 @@ export const onRequestPost: PagesFunction<IntakeEnv> = async (ctx) => {
     console.error('[pnw-answers] write failed', err);
     return json({ error: 'Could not save, please try again' }, 500, origin);
   }
+
+  // Send email notification (never blocks submission)
+  const isTest = name.startsWith('ZO-TEST');
+  sendSubmissionNotification(ctx.env, 'PNW', record, isTest).catch((err) => {
+    console.error('[pnw-answers] notification failed', err);
+  });
 
   return json({ ok: true, submissionId, answerCount: answers.length }, 201, origin);
 };
