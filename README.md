@@ -62,7 +62,7 @@ Serves the production build locally for review.
 This repo uses Cloudflare’s **`cf`** CLI (not Wrangler). Install globally with `npm install -g cf`, or run `npx cf` inside worker directories (such as `workers/fruitfulbeginnings-forms/`).
 
 - **Auth:** `npx cf auth login` · `npx cf auth whoami`
-- **Workers:** configured with `cloudflare.config.ts` + `@cloudflare/vite-plugin` (`npx cf dev`, `npx cf build`, `npx cf deploy`). Migrate any older `wrangler.toml` worker with `npx cf migrate`.
+- **Workers:** configured with `cloudflare.config.ts` + `@cloudflare/vite-plugin` (`npx cf dev`, `npx cf build`, `npx cf deploy`). Migrate an older worker with `npx cf migrate` rather than invoking wrangler.
 - **Secrets:** `npx cf workers secrets update <NAME> --worker <WORKER> --text "<value>"`
 - **Pages:** `statecraft.systems` auto-deploys from `master` via GitHub; manual fallback is `npx cf pages deploy dist`.
 

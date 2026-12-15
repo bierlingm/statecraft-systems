@@ -9,8 +9,8 @@
  *   - pnw:latest:<reviewer-id> -> pointer to most recent submission for this reviewer
  *   - pnw:index -> JSON array of all submission IDs (append-only log)
  *
- * To read all answers: wrangler kv:key list --namespace-id <INTAKE_FORMS> --prefix "pnw:submission:"
- * then wrangler kv:key get --namespace-id <INTAKE_FORMS> "pnw:submission:<uuid>"
+ * To read all answers: npx cf kv keys list --namespace-id <INTAKE_FORMS> --prefix "pnw:submission:"
+ * then npx cf kv keys get "pnw:submission:<uuid>" --namespace-id <INTAKE_FORMS> --text
  */
 import { RoomEnv, guestFrom, ready } from '../lib/room';
 
