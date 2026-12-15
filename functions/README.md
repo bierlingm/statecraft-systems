@@ -34,20 +34,20 @@ To list all submissions for a form:
 
 ```bash
 # List all Prosser submission keys
-wrangler kv:key list --namespace-id <INTAKE_FORMS_ID> --prefix "prosser:submission:"
+npx cf kv keys list --namespace-id <INTAKE_FORMS_ID> --prefix "prosser:submission:"
 
 # List all PNW submission keys
-wrangler kv:key list --namespace-id <INTAKE_FORMS_ID> --prefix "pnw:submission:"
+npx cf kv keys list --namespace-id <INTAKE_FORMS_ID> --prefix "pnw:submission:"
 
 # Get a specific submission
-wrangler kv:key get --namespace-id <INTAKE_FORMS_ID> "prosser:submission:<uuid>"
+npx cf kv keys get "prosser:submission:<uuid>" --namespace-id <INTAKE_FORMS_ID> --text
 ```
 
 Or read the index to get all IDs at once:
 
 ```bash
-wrangler kv:key get --namespace-id <INTAKE_FORMS_ID> "prosser:index"
-wrangler kv:key get --namespace-id <INTAKE_FORMS_ID> "pnw:index"
+npx cf kv keys get "prosser:index" --namespace-id <INTAKE_FORMS_ID> --text
+npx cf kv keys get "pnw:index" --namespace-id <INTAKE_FORMS_ID> --text
 ```
 
 ### Setup Required
@@ -59,7 +59,7 @@ Before the forms work, the KV namespace must be created and bound:
    npx cf kv namespaces create --title "statecraft-intake-forms"
    ```
 
-2. **Bind to Pages project** (via Cloudflare Dashboard or `wrangler pages`):
+2. **Bind to Pages project** (Cloudflare Dashboard):
    - Go to Cloudflare Dashboard → Pages → statecraft-systems → Settings → Functions
    - Add KV namespace binding: `INTAKE_FORMS` → `statecraft-intake-forms`
 

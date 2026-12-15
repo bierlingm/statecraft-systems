@@ -104,7 +104,7 @@ export const mailReady = (env: RoomEnv, room: Room = PNW) => !!room.emailSubject
 /**
  * Cloudflare Email Sending, over its REST API rather than a binding: Pages Functions have
  * no send_email binding, and the REST route avoids adding a mailer Worker and a service
- * binding (which would mean putting a wrangler.toml in front of a Git-built Pages project).
+ * binding. Do not put a wrangler.toml in front of a Git-built Pages project.
  */
 export async function sendLinkEmail(env: RoomEnv, to: string, link: string, room: Room = PNW): Promise<void> {
   const body = {

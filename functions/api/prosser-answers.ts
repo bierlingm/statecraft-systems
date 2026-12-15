@@ -8,8 +8,8 @@
  *   - prosser:latest:<reviewer-id> -> pointer to most recent submission for this reviewer
  *   - prosser:index -> JSON array of all submission IDs (append-only log)
  *
- * To read all answers: wrangler kv:key list --namespace-id <INTAKE_FORMS> --prefix "prosser:submission:"
- * then wrangler kv:key get --namespace-id <INTAKE_FORMS> "prosser:submission:<uuid>"
+ * To read all answers: npx cf kv keys list --namespace-id <INTAKE_FORMS> --prefix "prosser:submission:"
+ * then npx cf kv keys get "prosser:submission:<uuid>" --namespace-id <INTAKE_FORMS> --text
  */
 
 interface IntakeEnv {
