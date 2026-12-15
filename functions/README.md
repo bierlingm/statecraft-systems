@@ -50,6 +50,26 @@ wrangler kv:key get --namespace-id <INTAKE_FORMS_ID> "prosser:index"
 wrangler kv:key get --namespace-id <INTAKE_FORMS_ID> "pnw:index"
 ```
 
+### Email Notifications
+
+On each new (non-duplicate) submission, an email notification is sent to `contact@statecraft.systems`.
+The email includes:
+- Form name (Prosser or PNW)
+- Reviewer name and ID
+- Submission ID and timestamp
+- Progress stats (PNW only)
+- All picks, fields, and answers in readable text
+
+Email failures are logged but never block submission storage.
+
+**Required environment variables:**
+- `CF_EMAIL_TOKEN` — Cloudflare API token with "Email Sending: Send" permission
+- `CF_ACCOUNT_ID` — Cloudflare account ID
+
+**Required Cloudflare setup:**
+- `contact@statecraft.systems` must be added and verified as a destination address
+  (Cloudflare Dashboard → Email → Email Routing → Destination addresses)
+
 ### Setup Required
 
 Before the forms work, the KV namespace must be created and bound:
@@ -63,9 +83,14 @@ Before the forms work, the KV namespace must be created and bound:
    - Go to Cloudflare Dashboard → Pages → statecraft-systems → Settings → Functions
    - Add KV namespace binding: `INTAKE_FORMS` → `statecraft-intake-forms`
 
-3. **For local dev** (optional), create a `.dev.vars` file:
+3. **Add environment variables for email notifications:**
+   - `CF_EMAIL_TOKEN` — API token with Email Sending: Send permission
+   - `CF_ACCOUNT_ID` — Your Cloudflare account ID
+
+4. **For local dev** (optional), create a `.dev.vars` file:
    ```
-   # Other secrets for room sessions etc.
+   CF_EMAIL_TOKEN=your-token
+   CF_ACCOUNT_ID=your-account-id
    ```
 
 ### Submission Record Format

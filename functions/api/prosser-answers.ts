@@ -8,11 +8,14 @@
  *   - prosser:latest:<reviewer-id> -> pointer to most recent submission for this reviewer
  *   - prosser:index -> JSON array of all submission IDs (append-only log)
  *
+ * On each new (non-duplicate) submission, an email notification is sent to contact@statecraft.systems.
+ *
  * To read all answers: wrangler kv:key list --namespace-id <INTAKE_FORMS> --prefix "prosser:submission:"
  * then wrangler kv:key get --namespace-id <INTAKE_FORMS> "prosser:submission:<uuid>"
  */
+import { NotifyEnv, sendSubmissionNotification } from '../lib/notify';
 
-interface IntakeEnv {
+interface IntakeEnv extends NotifyEnv {
   INTAKE_FORMS?: KVNamespace;
 }
 
@@ -128,6 +131,14 @@ export const onRequestPost: PagesFunction<IntakeEnv> = async (ctx) => {
     console.error('[prosser-answers] write failed', err);
     return json({ error: 'Could not save, please try again' }, 500, origin);
   }
+
+  // Email runs after the response. A send failure is logged and never fails the save.
+  const isTest = name.startsWith('ZO-TEST');
+  ctx.waitUntil(
+    sendSubmissionNotification(ctx.env, 'Prosser', record, isTest).catch((err) => {
+      console.error('[prosser-answers] notification failed', err);
+    }),
+  );
 
   return json({ ok: true, submissionId, answerCount: answers.length }, 201, origin);
 };
