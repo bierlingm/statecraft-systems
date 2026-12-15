@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-meta.mjs",
+    "build": "node scripts/check-robots.mjs && astro build && node scripts/check-meta.mjs",
     "check:meta": "node scripts/check-meta.mjs",
+    "check:robots": "node scripts/check-robots.mjs",
+    "test:robots": "node --test scripts/check-robots.test.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
