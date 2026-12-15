@@ -68,10 +68,10 @@
     });
   }
 
-  // Answers go to Moritz's Zo, which stores them before replying and texts him once a
-  // sitting goes quiet. Spikes stays as a best-effort mirror so the record Ben started
-  // on 2026-09-24 keeps running in one place; a Spikes failure never blocks the room.
-  var INTAKE_ENDPOINT = 'https://bierlingm.zo.space/api/pnw/answers';
+  // Answers are stored directly in Cloudflare KV via the Pages Function at /api/pnw-answers.
+  // Spikes stays as a best-effort mirror so the record Ben started on 2026-09-24 keeps
+  // running in one place; a Spikes failure never blocks the room.
+  var INTAKE_ENDPOINT = '/api/pnw-answers';
   var SPIKES_ENDPOINT = 'https://spikes.sh/spikes';
   var SPIKES_PROJECT = 'pnw';
   var PICKS_KEY = 'pnw-picks';
