@@ -185,8 +185,8 @@ function renderPathChoiceForOwner(
   const pagesTarget = env.PAGES_TARGET || 'yakimavalleysupply-website.pages.dev';
   const bundleUrl =
     env.BUNDLE_URL ||
-    'https://github.com/bierlingm/yakimavalleysupply.com/releases/latest';
-  const repoUrl = 'https://github.com/bierlingm/yakimavalleysupply.com';
+    'https://github.com/bierlingm/PROJECT-DOMAIN/releases/latest';
+  const repoUrl = 'https://github.com/bierlingm/PROJECT-DOMAIN';
 
   if (choice.path === 'A') {
     const text =

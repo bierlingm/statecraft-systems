@@ -16,7 +16,7 @@ This repository uses Cloudflare’s unified **`cf`** CLI (install globally with 
 
 ## Repository layout & rules
 
-- **Main site (`src/`):** Astro v5 static build. Run `npm run build` (`node scripts/check-robots.mjs`, then `node scripts/check-cf.mjs`, then `astro build`, then `node scripts/check-meta.mjs`). In restricted/sandboxed environments, prefix with `ASTRO_TELEMETRY_DISABLED=1`.
+- **Main site (`src/`):** Astro v5 static build. Run `npm run build` (`node scripts/check-robots.mjs`, then `node scripts/check-cf.mjs`, then `node scripts/check-template.mjs`, then `astro build`, then `node scripts/check-meta.mjs`). In restricted/sandboxed environments, prefix with `ASTRO_TELEMETRY_DISABLED=1`.
 - **Client rooms & hosted previews (`public/<client>/`):** Standalone HTML/CSS/JS untouched by Astro’s design system. Do not alter client copy, pricing, or visual direction unless asked.
 - **Crawler & redirect wiring:**
   - Add new redirects in `public/_redirects`.
