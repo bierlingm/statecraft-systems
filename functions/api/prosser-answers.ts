@@ -132,11 +132,13 @@ export const onRequestPost: PagesFunction<IntakeEnv> = async (ctx) => {
     return json({ error: 'Could not save, please try again' }, 500, origin);
   }
 
-  // Send email notification (never blocks submission)
+  // Email runs after the response. A send failure is logged and never fails the save.
   const isTest = name.startsWith('ZO-TEST');
-  sendSubmissionNotification(ctx.env, 'Prosser', record, isTest).catch((err) => {
-    console.error('[prosser-answers] notification failed', err);
-  });
+  ctx.waitUntil(
+    sendSubmissionNotification(ctx.env, 'Prosser', record, isTest).catch((err) => {
+      console.error('[prosser-answers] notification failed', err);
+    }),
+  );
 
   return json({ ok: true, submissionId, answerCount: answers.length }, 201, origin);
 };
