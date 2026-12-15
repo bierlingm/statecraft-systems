@@ -11,9 +11,9 @@
     });
   }
 
-  // Answers go to Moritz's Zo, which stores them before replying and texts him.
+  // Answers are stored directly in Cloudflare KV via the Pages Function at /api/prosser-answers.
   // (Spikes is only used for the on-page comment widget.)
-  var INTAKE_ENDPOINT = 'https://bierlingm.zo.space/api/prosser/answers';
+  var INTAKE_ENDPOINT = '/api/prosser-answers';
   var PICKS_KEY = 'prosser-picks';
   var form = document.getElementById('decision-form');
   var status = document.getElementById('decision-status');
