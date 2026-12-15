@@ -16,10 +16,10 @@ This repository uses Cloudflare’s unified **`cf`** CLI (install globally with 
 
 ## Repository layout & rules
 
-- **Main site (`src/`):** Astro v5 static build. Run `npm run build` (`astro build && node scripts/check-meta.mjs`). In restricted/sandboxed environments, prefix with `ASTRO_TELEMETRY_DISABLED=1`.
+- **Main site (`src/`):** Astro v5 static build. Run `npm run build` (`node scripts/check-robots.mjs`, then `astro build`, then `node scripts/check-meta.mjs`). In restricted/sandboxed environments, prefix with `ASTRO_TELEMETRY_DISABLED=1`.
 - **Client rooms & hosted previews (`public/<client>/`):** Standalone HTML/CSS/JS untouched by Astro’s design system. Do not alter client copy, pricing, or visual direction unless asked.
 - **Crawler & redirect wiring:**
   - Add new redirects in `public/_redirects`.
-  - Disallow private rooms in `public/robots.txt` (both the AI-search group and `User-agent: *`). Only allow link-preview bots on routes meant to show rich share cards while staying `noindex`.
+  - Disallow private rooms in `public/robots.txt` (both the AI-search group and `User-agent: *`). Only allow link-preview bots on routes meant to show rich share cards while staying `noindex`. A room rule must not prefix-match a different room: `Disallow: /prosser` also matches `/prosserhorsehotel`, so the home room is `/prosser$` and `/prosser/`. `node scripts/check-robots.mjs` fails the build when this slips.
 - **Pages Functions (`functions/`):** Invite-link gates and API endpoints (`functions/lib/`).
 - **Secrets:** Never commit `.dev.vars`, tokens, or private client email addresses into config files.

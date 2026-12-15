@@ -2,7 +2,7 @@
 # AI search and answer crawlers may read the public site.
 # AI training crawlers may not.
 # Private project rooms are never open to any crawler.
-# Listed per room; /prosser would also match /prosserhorsehotel by prefix.
+# /prosser$ and /prosser/ close the home room only. A bare /prosser rule also matches /prosserhorsehotel.
 
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -14,7 +14,8 @@ User-agent: Bingbot
 Allow: /
 Disallow: /pnw
 Disallow: /runcible
-Disallow: /prosser
+Disallow: /prosser$
+Disallow: /prosser/
 Disallow: /prosserhorsehotel
 Disallow: /skyaccess
 Disallow: /cake-baking-online
@@ -43,7 +44,8 @@ Allow: /fruitfulbeginnings
 Disallow: /fruitfulbeginnings/room
 Disallow: /pnw
 Disallow: /runcible
-Disallow: /prosser
+Disallow: /prosser$
+Disallow: /prosser/
 Disallow: /prosserhorsehotel
 Disallow: /cake-baking-online
 Disallow: /api/
@@ -52,7 +54,8 @@ User-agent: *
 Allow: /
 Disallow: /pnw
 Disallow: /runcible
-Disallow: /prosser
+Disallow: /prosser$
+Disallow: /prosser/
 Disallow: /prosserhorsehotel
 Disallow: /skyaccess
 Disallow: /cake-baking-online
